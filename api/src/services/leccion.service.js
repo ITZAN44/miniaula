@@ -27,6 +27,14 @@ export const actualizarLeccion = async (leccion, datos) => {
 };
 
 export const eliminarLeccion = async (leccion) => {
+  // Regla RN-05: un curso publicado no puede quedar sin lecciones
+  if (leccion.curso.estado === 'publicado') {
+    const cantidadLecciones = await Leccion.count({ where: { cursoId: leccion.cursoId } });
+    if (cantidadLecciones === 1) {
+      throw new AppError(422, 'UNPROCESSABLE_ENTITY', 'No se puede eliminar la única lección de un curso publicado');
+    }
+  }
+
   await leccion.destroy();
 };
 

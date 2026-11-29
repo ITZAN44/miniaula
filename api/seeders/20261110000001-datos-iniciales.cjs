@@ -313,6 +313,8 @@ module.exports = {
 
   async down(queryInterface) {
     // Revertimos en orden inverso para respetar las restricciones de llaves foraneas
+    await queryInterface.bulkDelete('progresos', null, {});
+    await queryInterface.bulkDelete('inscripciones', null, {});
     await queryInterface.bulkDelete('preguntas', null, {});
     await queryInterface.bulkDelete('lecciones', null, {});
     await queryInterface.bulkDelete('cursos', null, {});
