@@ -1,9 +1,15 @@
-import { Inscripcion, Leccion } from '../models/index.js';
+import { Curso, Inscripcion, Leccion } from '../models/index.js';
 import AppError from '../errors/AppError.js';
 
 const buscarInscripcion = (estudianteId, cursoId) => Inscripcion.findOne({ where: { estudianteId, cursoId } });
 
 export const inscritoEnCurso = async (req, res, next) => {
+  const curso = await Curso.findByPk(req.params.id);
+
+  if (!curso) {
+    return next(new AppError(404, 'NOT_FOUND', 'El curso no existe'));
+  }
+
   const inscripcion = await buscarInscripcion(req.usuario.id, req.params.id);
 
   if (!inscripcion) {
