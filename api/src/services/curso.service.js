@@ -1,4 +1,4 @@
-import { Curso, Leccion, Inscripcion, Progreso } from '../models/index.js';
+import { Curso, Leccion, Pregunta, Inscripcion, Progreso } from '../models/index.js';
 import AppError from '../errors/AppError.js';
 import { estadoDelCurso } from './progreso.service.js';
 
@@ -25,13 +25,25 @@ export const actualizarCurso = async (curso, datos) => {
   return await curso.update(datos);
 };
 
-export const cambiarEstadoCurso = async (curso, nuevoEstado) => {
+const verificarSePuedePublicar = async (cursoId) => {
   // Regla RN-05: no se puede publicar un curso sin lecciones
+  const lecciones = await Leccion.findAll({
+    where: { cursoId },
+    include: [{ model: Pregunta, as: 'preguntas', attributes: ['id'] }],
+  });
+  if (lecciones.length === 0) {
+    throw new AppError(422, 'UNPROCESSABLE_ENTITY', 'No se puede publicar un curso sin al menos una lección');
+  }
+
+  // Un cuestionario sin preguntas no se puede aprobar y bloquearía el resto del curso (RN-01)
+  if (lecciones.some((leccion) => leccion.tipo === 'cuestionario' && leccion.preguntas.length === 0)) {
+    throw new AppError(422, 'UNPROCESSABLE_ENTITY', 'Todos los cuestionarios deben tener al menos una pregunta');
+  }
+};
+
+export const cambiarEstadoCurso = async (curso, nuevoEstado) => {
   if (nuevoEstado === 'publicado') {
-    const cantidadLecciones = await Leccion.count({ where: { cursoId: curso.id } });
-    if (cantidadLecciones === 0) {
-      throw new AppError(422, 'UNPROCESSABLE_ENTITY', 'No se puede publicar un curso sin al menos una lección');
-    }
+    await verificarSePuedePublicar(curso.id);
   }
 
   return await curso.update({ estado: nuevoEstado });

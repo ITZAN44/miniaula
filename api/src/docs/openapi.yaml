@@ -300,7 +300,7 @@ paths:
         '403': { $ref: '#/components/responses/SinPermiso' }
         '404': { $ref: '#/components/responses/NoEncontrado' }
         '422':
-          description: No se puede publicar un curso sin lecciones
+          description: No se puede publicar un curso sin lecciones o con un cuestionario sin preguntas
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
