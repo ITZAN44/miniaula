@@ -21,6 +21,25 @@ docker compose up --build
 
 - Web: http://localhost:8080
 - API: http://localhost:3001/api
+- Documentación de la API (Swagger): http://localhost:3001/api/docs
+
+La primera vez tarda un poco más porque MySQL crea la base. La API espera a que la base esté lista y aplica las migraciones sola al arrancar.
+
+## Variables de entorno
+
+Se definen en `.env` (copiado de `.env.example`). Docker Compose las lee y se las pasa a cada servicio.
+
+| Variable | Para qué sirve |
+|---|---|
+| `MYSQL_DATABASE` | Nombre de la base de datos |
+| `MYSQL_USER` | Usuario de MySQL que usa la API |
+| `MYSQL_PASSWORD` | Contraseña de ese usuario |
+| `MYSQL_ROOT_PASSWORD` | Contraseña de root de MySQL |
+| `JWT_SECRET` | Clave para firmar los tokens. La API no arranca sin ella |
+| `JWT_EXPIRES_IN` | Cuánto dura un token, por ejemplo `8h` |
+| `API_PORT` | Puerto de la máquina donde se expone la API |
+| `WEB_PORT` | Puerto de la máquina donde se expone la web. También define el origen permitido por CORS |
+| `VITE_API_URL` | URL de la API que usa el frontend. Se fija al construir la imagen, así que si se cambia hay que volver a correr `docker compose up --build` |
 
 ## Cómo cargar datos de prueba (Seed)
 
