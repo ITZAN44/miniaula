@@ -106,7 +106,7 @@ const PanelCurso = () => {
           valor={leccionDondeSeDetienen ? `Lección ${leccionDondeSeDetienen.orden}` : 'Ninguno'}
           descripcion={
             leccionDondeSeDetienen
-              ? `${leccionDondeSeDetienen.estudiantesDetenidos} estudiantes estancados aquí`
+              ? `${leccionDondeSeDetienen.estudiantesDetenidos} ${leccionDondeSeDetienen.estudiantesDetenidos === 1 ? 'estudiante estancado' : 'estudiantes estancados'} aquí`
               : inscritos === 0
                 ? 'Sin datos de estudiantes aún'
                 : 'Todos los estudiantes van al día'
