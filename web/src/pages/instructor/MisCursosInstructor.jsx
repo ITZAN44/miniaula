@@ -10,6 +10,7 @@ import CampoFormulario from '../../components/CampoFormulario.jsx';
 import Boton from '../../components/Boton.jsx';
 import Alerta from '../../components/Alerta.jsx';
 import Cargando from '../../components/Cargando.jsx';
+import { contarLecciones } from '../estudiante/formato.js';
 
 const NIVELES = [
   { valor: 'basico', texto: 'Básico' },
@@ -128,7 +129,7 @@ const MisCursosInstructor = () => {
                 </div>
                 <p className="text-sm text-slate-600">
                   {curso.categoria} · <span className="capitalize">{curso.nivel}</span> ·{' '}
-                  {curso.lecciones?.length ?? 0} lecciones
+                  {contarLecciones(curso.lecciones?.length ?? 0)}
                 </p>
               </div>
               <div className="flex items-center gap-2">

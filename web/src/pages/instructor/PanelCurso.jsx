@@ -5,6 +5,7 @@ import { obtenerResumenCurso } from '../../api/instructor.service.js';
 import Cargando from '../../components/Cargando.jsx';
 import Alerta from '../../components/Alerta.jsx';
 import BarraProgreso from '../../components/BarraProgreso.jsx';
+import { contarLecciones } from '../estudiante/formato.js';
 
 const ESTILOS_ESTADO = {
   borrador: 'bg-amber-50 text-amber-700 border-amber-200',
@@ -117,7 +118,7 @@ const PanelCurso = () => {
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-slate-900">Avance detallado por lección</h2>
-          <span className="text-xs text-slate-500">{lecciones.length} lecciones</span>
+          <span className="text-xs text-slate-500">{contarLecciones(lecciones.length)}</span>
         </div>
 
         {lecciones.length === 0 ? (
